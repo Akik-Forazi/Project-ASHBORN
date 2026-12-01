@@ -26,3 +26,39 @@ Open watch-item (creator decision, not to be done silently):
 whether the canonical engine tree should stay `game-1\`, move under
 `games\game-1-engine\`, or rename — see `PROJECT_STATUS.md`
 environment notes.
+
+---
+
+## Asset state (2026-12-01) — the Oido real-ground map
+
+The headline asset of this project is now
+[`assets/models/oido_realistic_map.glb`](assets/models/oido_realistic_map.glb)
+(~65 MB): the Oido map built from real OSM buildings/roads, real SRTM
+elevation, and the **real Esri World Imagery satellite photo as the
+ground** (z=17, ~0.95 m/px, four quadrant textures). Water, roads and
+paths are translucent so the actual tidal flats and asphalt show
+through. Verification and build history:
+[`tools/MAP_PIPELINE.md`](tools/MAP_PIPELINE.md),
+[`RECOVERY_STATUS.md`](RECOVERY_STATUS.md).
+
+Previews (software-rendered, statistically verified — see
+[`assets/previews/oido_realistic_map_views/`](assets/previews/oido_realistic_map_views/)):
+
+| Top view (north up) | Sea oblique (looking east at the town) |
+| --- | --- |
+| ![top view](assets/previews/oido_realistic_map_views/01_top.png) | ![sea oblique](assets/previews/oido_realistic_map_views/02_sea_oblique.png) |
+
+| City aerial | Street level on Oido-ro |
+| --- | --- |
+| ![city aerial](assets/previews/oido_realistic_map_views/03_city_aerial.png) | ![street level](assets/previews/oido_realistic_map_views/04_street_level.png) |
+
+Open the project in the Godot 4 editor and run **Explore Map (Free
+Fly)** (`scenes/map_explorer.tscn`) — on first open the editor imports
+the new GLB and satellite textures (let the ~65 MB import finish), then
+you fly over the real Oido coastline with the sun in the south-east
+casting north-west shadows, like the satellite photo. Controls:
+[`MAP_EXPLORER.md`](MAP_EXPLORER.md).
+
+Ground texture attribution: Esri World Imagery — Esri, Maxar, Earthstar
+Geographics. Geometry: © OpenStreetMap contributors (ODbL). Elevation:
+SRTM (NASA/USGS).

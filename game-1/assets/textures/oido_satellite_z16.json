@@ -1,0 +1,10 @@
+{
+  "zoom": 16,
+  "width": 7168,
+  "height": 6144,
+  "lon_min": 126.6229248046875,
+  "lon_max": 126.7767333984375,
+  "lat_min": 37.29153547292737,
+  "lat_max": 37.39634613318924,
+  "source": "Esri World Imagery (attribution: Esri, Maxar, Earthstar Geographics)"
+}

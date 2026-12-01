@@ -8,6 +8,67 @@ Format: ISO date — version — summary. Newest entries first.
 
 ---
 
+## 2026-12-01 — v0.4.0 — Game 1 real-ground map upgrade (asset side)
+
+**Source: the creator's repo-upgrade request. Asset-side work only:
+story/canon files are untouched, no decision records were opened, moved
+or closed (D-009 still governs the writing agent's story side).**
+
+### The Oido map is now "real"
+- **`game-1/assets/models/oido_realistic_map.glb` (~65 MB)** — the final
+  Oido map with the real Esri World Imagery satellite photo as the
+  terrain ground: `TERRAIN_SRTM` split into 4 quadrant meshes, each bound
+  to a z=17 (~0.95 m/px) quadrant texture with geographic UVs; water,
+  roads and paths translucent (α 0.60 / 0.62 / 0.55 BLEND) so the real
+  tidal flats and asphalt show through; `LANDUSE_*` patches removed.
+  Built as a surgical edit of `oido_final_map.glb` (no Blender, all other
+  primitives byte-identical).
+- **`game-1/assets/textures/`** — new satellite ground textures:
+  `oido_satellite_z16.jpg` (7168×6144 overview mosaic + meta) and
+  `oido_satellite_z17_q0..q3.jpg` (~6.7k×5.4k each, under the 8192px
+  engine-safe cap) + `oido_satellite_z17_meta.json` with the exact
+  geographic bounds per quadrant. Attribution: Esri, Maxar, Earthstar
+  Geographics.
+- **`game-1/assets/previews/oido_realistic_map_views/`** — software-
+  rendered previews: `00_satellite_mosaic.png` (reference),
+  `01_top.png`, `02_sea_oblique.png`, `03_city_aerial.png`,
+  `04_street_level.png` — every layer samples its real material texture,
+  a 4096² sun shadow map with the sun in the south-east (shadows NW,
+  like the photo), 1.5–2× supersampling, tone curve.
+- **`game-1/tools/`** — the whole stage-6 pipeline is now in the repo:
+  `real_ground_satellite.py`, `real_ground_z17.py`,
+  `real_ground_verify.py`, `real_ground_apply.py`,
+  `render_real_ground_previews.py`, `verify_real_ground_renders.py`,
+  `glb_io.py`, and `MAP_PIPELINE.md` (rev2 + v3 patch notes).
+
+### Bug fixes found on the end-to-end re-run
+- **Street camera was 8 m underground** (`render_real_ground_previews.py`
+  v3): the eye/target heights are now sampled from the draped roads
+  instead of fixed 1.9/3.0 m — along Oido-ro the road surface is
+  y ≈ 10 m on the SRTM terrain, so view 04 previously rendered the
+  double-sided underside of the ground.
+- **`verify_real_ground_renders.py`**: stale `oido_render_previews`
+  import fixed to the renamed module (the installer's rename missed it),
+  and the street-floor check was recalibrated for the fixed camera
+  (asphalt band + zero sky at the bottom). ALL RENDER CHECKS: PASS.
+- **`scenes/map_explorer.tscn`**: sun moved to the south-east
+  (rotation -51.3°/47°, `shadow_enabled = true` — light vector matches
+  the preview renderer's sun), the scene now instances
+  `oido_realistic_map.glb`, and the camera starts over the West Sea
+  looking east at the town (see `game-1/MAP_EXPLORER.md`).
+
+### Recovery & repo state
+- `game-1/RECOVERY_STATUS.md` added with its resolution: the sandbox
+  delivery was lost between sessions, but the creator's GitHub push had
+  everything needed; the pipeline was re-run from the fresh clone and
+  every check passes (top view reproduces the z=17 imagery through the
+  exact camera geometry at r = 0.82).
+- Godot `.import` files for the new GLB / satellite JPEGs / preview PNGs
+  are intentionally not committed; the editor generates them on first
+  open (let the 65 MB import finish before pressing play).
+
+---
+
 ## 2026-10-29 — v0.3.2 — D-013 direction approved with conditions
 
 **Source: the creator's D-013 approval (+conditions). Records pass

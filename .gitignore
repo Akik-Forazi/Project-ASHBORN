@@ -1,7 +1,9 @@
 # =====================================================================
 # .gitignore — PROJECT-███ story workspace (folder: project-ahborn)
-# Git is NOT initialized yet. This file only takes effect after
-# `git init` is run in this folder.
+# The workspace is versioned at github.com/Akik-Forazi/Project-ASHBORN
+# (since 2026-12-01). The AUTHOR-ONLY exclusion below keeps the major
+# spoilers out of version control — as long as it stays in place, the
+# GitHub copy never receives `lore/AUTHOR_ONLY/`.
 # =====================================================================
 
 # ---------------------------------------------------------------------

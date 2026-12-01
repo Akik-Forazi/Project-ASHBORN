@@ -33,3 +33,12 @@ workspace only in author-side files.
   read it. It only keeps the files out of version control.
 - Player-facing Game 1 material must always call the project **PROJECT-███**,
   never the true designation.
+
+### Engine side (game-1) — added 2026-12-01
+
+The `game-1/` folder is the Godot engine project for Game 1. Its headline
+asset is the **Oido real-ground map** — real OSM geometry, real SRTM
+elevation, and the real Esri World Imagery satellite photo as the ground,
+with verified previews in `game-1/assets/previews/oido_realistic_map_views/`.
+See `game-1/README.md`, `game-1/tools/MAP_PIPELINE.md` and `CHANGELOG.md`
+(v0.4.0) for the build history.

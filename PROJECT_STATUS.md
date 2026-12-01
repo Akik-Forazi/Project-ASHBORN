@@ -9,9 +9,9 @@ Status snapshot. Update this file whenever a writing phase completes.
 | True designation | Withheld from players until Game 4 (author-side only) |
 | Developer (studio) | FRAZIYM SOFT |
 | Planned installments | 4 |
-| Workspace version | 0.3.2 |
-| Last updated | 2026-10-29 |
-| Current phase | Game 1 opening pre-production; **D-013 (natural pacing + failure design) APPROVED with conditions** — one restart point (E1-S01), audio-first exposure feedback, guard texture retained, roster note held; lethal-hazard behavior provisional pending independent verification; U-004/U-005/U-007/U-041/P0-4/Korean gate open |
+| Workspace version | 0.4.0 |
+| Last updated | 2026-12-01 |
+| Current phase | Game 1 opening pre-production; **D-013 (natural pacing + failure design) APPROVED with conditions** — one restart point (E1-S01), audio-first exposure feedback, guard texture retained, roster note held; lethal-hazard behavior provisional pending independent verification; U-004/U-005/U-007/U-041/P0-4/Korean gate open. **v0.4.0 was asset-side only (Game 1 real-ground map); the story phase is unchanged.** |
 
 ---
 
@@ -119,6 +119,28 @@ Status snapshot. Update this file whenever a writing phase completes.
   `games/game-1/SCENE_REGISTER.md` (asset label). No implementation,
   no deletions, no reorganization.
 
+## What was delivered in v0.4.0 (asset side, 2026-12-01)
+
+Story/canon files untouched; no decisions moved. Details and background
+in `CHANGELOG.md` v0.4.0, `game-1/RECOVERY_STATUS.md`, and
+`game-1/tools/MAP_PIPELINE.md` § v3.
+
+- **`game-1/assets/models/oido_realistic_map.glb`** (~65 MB) — the Oido
+  map with the real Esri World Imagery z=17 satellite photo as the ground
+  (4 quadrant terrain meshes, translucent water/roads/paths, landuse
+  patches removed), plus the satellite textures in
+  `game-1/assets/textures/` and four verified previews in
+  `game-1/assets/previews/oido_realistic_map_views/`.
+- **`game-1/tools/`** — the stage-6 real-ground pipeline scripts
+  committed (download/verify/apply/render/verify-renders + `glb_io.py`).
+- **Bug fixes on the re-run:** street-camera 8 m underground (fixed:
+  heights sampled from the draped roads), stale verifier import (fixed),
+  verifier street-floor check recalibrated, and
+  `scenes/map_explorer.tscn` upgraded (SE sun + shadows, instances the
+  realistic map, camera over the West Sea).
+- **Repo goes to GitHub** with this version (creator's push request);
+  `lore/AUTHOR_ONLY/` stays excluded via `.gitignore`.
+
 ## Decisions still required (priority order)
 
 1. **U-004** — pick the inciting event: A (recommended in
@@ -141,9 +163,16 @@ Status snapshot. Update this file whenever a writing phase completes.
 
 ## Environment notes
 
-- **Git is not initialized.** `.gitignore` is dormant until `git init`.
-  The Godot-era caches are excluded by `game-1/.gitignore` (`.godot/`),
-  so a future repo stays clean even without root changes.
+- **Git is initialized and published.** The workspace lives at
+  `github.com/Akik-Forazi/Project-ASHBORN` (initial commit `2ba4587`,
+  2026-12-01; v0.4.0 upgrade pushed later the same day). `.gitignore`
+  rules are active, including the `lore/AUTHOR_ONLY/` exclusion — it is
+  kept out of version control (still not encryption; anyone at the
+  machine can read it). The Godot-era caches are excluded by
+  `game-1/.gitignore` (`.godot/`).
+- **Asset-side engine content now exists under `game-1/`** (the Oido map
+  pipeline, the map explorer scene, the real-ground upgrade — creator-
+  requested; D-009 still applies to the writing agent's story work).
 - **The creator opened Godot (2026-10-29 evening)** and therefore a
   fresh Godot 4.7 project now exists at `project-ahborn\game-1\`
   (`project.godot` name "game-1"; Forward+; Jolt Physics; D3D12; default

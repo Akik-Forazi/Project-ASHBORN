@@ -42,9 +42,12 @@ energy 1.3 / 0.3.
 
 Current notes (2026-12-01):
 
-- On the first editor open after the stage-6 upgrade, Godot imports the
-  new 65 MB `oido_realistic_map.glb` (no `.import` file is committed; the
-  editor generates it) — let the import finish before pressing play.
+- The `.import` files for `oido_realistic_map.glb`, the satellite ground
+  textures and the realistic-map previews are committed (v0.4.1), together
+  with the textures Godot extracts from the GLB on first import
+  (`oido_realistic_map_*.jpg/png`). A fresh clone still builds its local
+  `.godot/` cache on the first editor open or
+  `Godot --headless --path . --import` — let that finish before play.
 - `oido_realistic_map.glb` is a surgical edit of `oido_final_map.glb`
   (see `tools/MAP_PIPELINE.md`): the terrain carries the z=17 satellite
   photo, water / roads / paths are translucent so the real tidal flats
@@ -61,3 +64,23 @@ Current notes (2026-12-01):
   building shadows farther out.
 - Headless import from the shell crashes if the snap Godot build is Mono
   and `dotnet` is not on the shell PATH; use the running editor.
+
+## Tests
+
+`tests/map_explorer_smoke_test.gd` opens the explorer scene in-engine and
+checks the stage-6 wiring: scene instantiates; the 4 satellite terrain
+quadrants and the OSM layers exist; terrain quadrant q0 spans
+6117×4880 m of the island; the sun is in the SE with shadows on (cast
+shadows fall NW like the photo); the fly camera starts above the West Sea
+with a working Camera3D. Verified 2026-12-01 on Godot 4.7.2-stable:
+19/19 PASS, exit 0 (headless).
+
+    Godot --headless --path . -s res://tests/map_explorer_smoke_test.gd
+
+Run with a display (or Xvfb + Mesa llvmpipe, as done for the verification)
+and it also saves a real rendered frame to
+`tests/out/<SHOT_SUBDIR>/explorer_shot.png`; the committed
+`assets/previews/oido_realistic_map_views/05_in_engine_1280x720.png` is
+that frame from the start view. Note: the start view shows a mild
+exposure seam near the west shore — that patchwork is capture-date
+variation baked into the Esri imagery, not a geometry defect.

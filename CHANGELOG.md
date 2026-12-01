@@ -8,6 +8,35 @@ Format: ISO date — version — summary. Newest entries first.
 
 ---
 
+## 2026-12-01 — v0.4.1 — map explorer verified in-engine (Godot 4.7.2)
+
+**Source: the creator's follow-up ("have you made the game play in this
+map? the test?"). Engine-side verification only; story/canon files
+untouched, no decision records opened or changed.**
+
+### The answer, verified in-engine
+- **`game-1/tests/map_explorer_smoke_test.gd`** — new smoke test that
+  instantiates `scenes/map_explorer.tscn` and verifies the stage-6 wiring
+  in-engine: the 4 satellite terrain quadrants (`TERRAIN_SRTM_q0..3`) and
+  OSM layers present, terrain quadrant q0 spanning 6117×4880 m, the SE
+  sun with `shadow_enabled` (cast shadows fall NW like the photo), and
+  the fly camera starting above the West Sea. **19/19 PASS, exit 0** on
+  Godot 4.7.2-stable, both headless and under Xvfb + Mesa software GL.
+- **`game-1/assets/previews/oido_realistic_map_views/05_in_engine_1280x720.png`**
+  — an actual Godot-rendered frame of the explorer start view (satellite
+  ground, translucent water, buildings), captured by the test under
+  Xvfb/llvmpipe (`gl_compatibility`).
+- Committed the generated `.import` files for the realistic map,
+  satellite textures and previews, plus the textures Godot extracts from
+  the GLB (`oido_realistic_map_*.jpg/png`), so a fresh clone imports
+  cleanly without re-extraction surprises.
+- `MAP_EXPLORER.md` — test usage, updated import notes, imagery-seam note.
+- Still true: gameplay today is the free-fly explorer only (the main
+  menu's NEW GAME shows the "no entry scene" notice); no character or
+  mission gameplay exists yet — that awaits the narrative phase.
+
+---
+
 ## 2026-12-01 — v0.4.0 — Game 1 real-ground map upgrade (asset side)
 
 **Source: the creator's repo-upgrade request. Asset-side work only:

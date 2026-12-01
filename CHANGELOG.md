@@ -8,6 +8,38 @@ Format: ISO date — version — summary. Newest entries first.
 
 ---
 
+## 2026-12-01 — v0.4.3 — Game 1 opening storyboard "The Walk" (6 panels)
+
+**Source: the creator's brief (Korean thriller opening cutscene "The
+Walk": Ahsan through the Oido immigrant market at dawn, over-the-shoulder
+third-person, two 1-frame flickers, side title cards, gate ending).
+Visual reference asset only — story/canon untouched, no decision records.**
+
+### What was added
+- **`game-1/assets/storyboard/the_walk/`** — 6 photorealistic panels
+  (1344x768): 01 normal market walk; 02 FLICKER 1 (Zero in black tactical
+  gear, blood stain on the wet asphalt); 03 the Ajumma title card
+  ("jjajangmyeon cart owner") beside the steaming noodle cart; 04 FLICKER
+  2 (Zero in a dark corridor, rifle held by its stock, figures on the
+  floor); 05 Mateo + Foreman Kim title cards near the containers; 06 the
+  yard gate (Guard Yoon nods; keyfob chirps once, in pocket) fading to
+  black. `raw/` keeps the AI base plates; `README.md` documents design
+  rules and the regeneration pipeline; scripts copied to
+  `tools/storyboard/`.
+- Title cards rendered by PIL (tracked caps + rule + role line over a
+  soft scrim) — exact spelling, no AI-generated text on panels.
+- Flicker panels graded as cold editorial flashes (desaturate, contrast,
+  cold shift) — explicitly NOT supernatural; Ahsan never reacts.
+- Every panel vision-verified (subject, camera, composition, defects)
+  and the title-card text read back letter-for-letter; panel 04 needed
+  an SDK image-edit pass to add the rifle (two base generations omitted
+  it — documented honestly in the README).
+- Canon guards respected: keyfob stays in the pocket (D-013 two-note
+  passive audio plant); working names (the Ajumma, Mateo, Foreman Kim,
+  Guard Yoon) remain subject to U-035.
+
+---
+
 ## 2026-12-01 — v0.4.2 — AI photoreal building textures ("no more toy boxes")
 
 **Source: the creator's feedback that the map still looked fake

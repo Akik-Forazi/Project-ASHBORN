@@ -8,6 +8,37 @@ Format: ISO date — version — summary. Newest entries first.
 
 ---
 
+## 2026-12-01 — v0.4.2 — AI photoreal building textures ("no more toy boxes")
+
+**Source: the creator's feedback that the map still looked fake
+("whatever you made gave some shits"). Asset-side pass only; story/canon
+untouched, no decision records.**
+
+### What changed
+- **`game-1/assets/textures/ai/`** — 3 photoreal 1024×1024 textures
+  generated with the z-ai image tool from orthographic Korean-building
+  prompts: `facade_kr_apartment.png` (beige/grey apartment facade with
+  window grid, balconies, AC units), `roof_kr_flat.png` (grey rooftop
+  membrane, gravel, vents), `concrete_industrial.png` (weathered
+  industrial wall with stains and seams).
+- **`tools/ai_texture_apply.py`** — surgical GLB edit: swaps the embedded
+  `facade` / `roof` / `concrete` PNGs for the AI set by appending fresh
+  bufferViews, so geometry and the satellite quadrants stay
+  byte-identical. The three textures dress every building-facing
+  material: M_Real_Building; M_Roof_Texture + M_Parapet; M_Real_Other +
+  M_Land_Industrial. `oido_realistic_map.glb` is now 68.5 MB.
+- Previews re-rendered (01_top / 02_sea_oblique / 03_city_aerial /
+  04_street_level) and a fresh in-engine frame committed as 05
+  (Godot 4.7.2 under Xvfb). `verify_real_ground_renders.py`: ALL RENDER
+  CHECKS PASS; map explorer smoke test: 19/19 PASS, exit 0 (headless and
+  software GL) on the new GLB.
+- Known limitation, kept honestly for a later pass: window rows scale
+  with each building's height (per-face 0..1 UVs), so tall towers
+  stretch the facade texture; fixing that needs per-floor UV tiling
+  surgery in the GLB geometry.
+
+---
+
 ## 2026-12-01 — v0.4.1 — map explorer verified in-engine (Godot 4.7.2)
 
 **Source: the creator's follow-up ("have you made the game play in this

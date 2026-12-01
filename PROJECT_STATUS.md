@@ -9,9 +9,9 @@ Status snapshot. Update this file whenever a writing phase completes.
 | True designation | Withheld from players until Game 4 (author-side only) |
 | Developer (studio) | FRAZIYM SOFT |
 | Planned installments | 4 |
-| Workspace version | 0.4.1 |
+| Workspace version | 0.4.2 |
 | Last updated | 2026-12-01 |
-| Current phase | Game 1 opening pre-production; **D-013 (natural pacing + failure design) APPROVED with conditions** — one restart point (E1-S01), audio-first exposure feedback, guard texture retained, roster note held; lethal-hazard behavior provisional pending independent verification; U-004/U-005/U-007/U-041/P0-4/Korean gate open. **v0.4.0 was asset-side only (Game 1 real-ground map); the story phase is unchanged.** **v0.4.1 verified the map in-engine (Godot 4.7.2 smoke test, 19/19 PASS); engine gameplay remains the free-fly explorer.** |
+| Current phase | Game 1 opening pre-production; **D-013 (natural pacing + failure design) APPROVED with conditions** — one restart point (E1-S01), audio-first exposure feedback, guard texture retained, roster note held; lethal-hazard behavior provisional pending independent verification; U-004/U-005/U-007/U-041/P0-4/Korean gate open. **v0.4.0 was asset-side only (Game 1 real-ground map); the story phase is unchanged.** **v0.4.1 verified the map in-engine (Godot 4.7.2 smoke test, 19/19 PASS); engine gameplay remains the free-fly explorer.** **v0.4.2 swapped AI photoreal building textures into the GLB (facade / roof / industrial); previews, render checks and smoke test re-verified on the new file.** |
 
 ---
 

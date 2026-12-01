@@ -1,0 +1,6 @@
+[
+  {"label": "scene_info_before", "name": "get_objects_summary", "arguments": {}},
+  {"label": "create_cube_2m_rename", "name": "execute_blender_code", "arguments": {"code": "import bpy, json\nbpy.ops.wm.read_factory_settings(use_empty=True)\nbpy.ops.mesh.primitive_cube_add(size=1.0)\nobj = bpy.context.active_object\nobj.name = \"AUTOCLAW_MCP_TEST_CUBE\"\nobj.dimensions = (2.0, 2.0, 2.0)\nbpy.context.view_layer.update()\nprint(\"CUBE_INFO \" + json.dumps({\"name\": obj.name, \"dimensions\": list(obj.dimensions)}))"}},
+  {"label": "save_blend_to_temp", "name": "execute_blender_code", "arguments": {"code": "import bpy, os\np = r\"C:\\Users\\user\\akik\\programing\\project-ahborn\\game-1\\tests\\out\\mcp_test\"\nos.makedirs(p, exist_ok=True)\nbpy.ops.wm.save_as_mainfile(filepath=os.path.join(p, \"mcp_test_scene.blend\"))\nprint(\"SAVED \" + bpy.data.filepath)"}},
+  {"label": "scene_info_after_save", "name": "get_objects_summary", "arguments": {}}
+]

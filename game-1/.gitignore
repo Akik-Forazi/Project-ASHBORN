@@ -1,0 +1,7 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+Godot/
+tools/mcp/downloads/
+tools/mcp/server-venv/
+tests/out/

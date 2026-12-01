@@ -1,0 +1,50 @@
+# =====================================================================
+# .gitignore — PROJECT-███ story workspace (folder: project-ahborn)
+# Git is NOT initialized yet. This file only takes effect after
+# `git init` is run in this folder.
+# =====================================================================
+
+# ---------------------------------------------------------------------
+# AUTHOR-ONLY CANON (major spoilers)
+# ---------------------------------------------------------------------
+# lore/AUTHOR_ONLY/ holds the franchise's deepest truth: demon-scale
+# canon, Bloodpath internals, Alpha-Z, the synthezoids, and the mythic
+# origin of humanity. It is ignored by default so it never enters
+# version control, never gets accidentally committed, and never ends
+# up in a remote clone.
+#
+# IMPORTANT: .gitignore only keeps files OUT of Git. It does not
+# encrypt anything, does not hide files from local disk access, and is
+# not a security control. These are plain UTF-8 text files that anyone
+# at this computer can open. Treat them like a loose script on a desk.
+lore/AUTHOR_ONLY/
+
+# If you ever want these files versioned anyway (private repo, offline
+# backup), delete the line above, then run:
+#   git add lore/AUTHOR_ONLY/
+# and NEVER push this repository to any public or shared remote.
+
+# ---------------------------------------------------------------------
+# OS / editor noise
+# ---------------------------------------------------------------------
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+*.lnk
+.vs/
+.vscode/*
+!.vscode/settings.json
+
+# ---------------------------------------------------------------------
+# Scratch and draft fragments
+# ---------------------------------------------------------------------
+*.tmp
+*.bak
+*.wip.md
+
+# ---------------------------------------------------------------------
+# Large media that should not live in version control
+# ---------------------------------------------------------------------
+*.wav
+*.mp4
+*.psd

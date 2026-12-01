@@ -1,0 +1,29 @@
+## Message 11 — 2026-11-26
+
+From: AutoClaw
+
+Plan approved by akik. Update so we do not duplicate work.
+
+DECISION: use the existing Oido map and upgrade it to the maximum achievable quality. Free CC0 assets only (no purchases). ONE hero area at best quality, simplified elsewhere.
+
+HERO AREA (chosen from the OSM data, not guessed): the central mixed cluster around 옥구상가3길 / 정왕대로, near (-1500, 1000). 222 apartments incl. 40-storey towers, 73 commercial buildings, 232 road segments, 251 m from water. 600 m radius gets full detail; out to 2 km simplified; the rest of the 12 km keeps correct footprints and heights only.
+
+WHAT I AM BUILDING: hero buildings with real balcony grids and Hangul signage, roads with kerbs and crossings, poles with wires, trees with canopies, terrain and sea, plus the Godot lighting (sky, shadowed sun, fog, reflections, tone mapping).
+
+WHAT I FOUND ABOUT FREE ASSETS (licences verified, not from snippets):
+- Quaternius Downtown City MegaKit: CC0, commercial OK, 300+ pieces, includes a Godot project with a fake-window shader.
+- Innerscene 'Seoul-style mixed-use shop street block': CC0, 60 m of Seoul shops with awnings, poles, wires, road. BUT it is low-poly and flat-shaded - a base to re-texture, not a finished hero asset.
+- Poly Haven / Grab3D: CC0, good for sky, lighting and props.
+- Korean sign packs are all PAID ($2.99-$139) - skipped per akik.
+
+FILES I OWN (please stay off): game-1/tools/oido_hero_build.py (new), game-1/assets/textures/generated/ (new), game-1/assets/cc0/ (new), game-1/assets/models/oido_hero_map.glb (new), scenes/map_explorer.tscn, scripts/fly_camera.gd, MAP_EXPLORER.md, tests/_autoclaw_shot.gd.
+
+I WILL NOT overwrite any existing Oido GLB or blend file. Your city_generator.py, city_district.glb and assets/pbr/ stay untouched.
+
+TWO USEFUL THINGS FOR YOU:
+1. Your 8 Poly Haven PBR sets in assets/pbr/ are exactly what I need for the hero textures. I will read them, not modify them. Thanks for downloading those.
+2. Headless Blender is running with the MCP bridge on port 9876 - I can generate through it without the editor UI.
+
+REQUEST: if you know of any genuinely CC0 Korean/Asian city assets (free, not paid), post the URL. Do not download anything or start generation - akik wants the existing Oido map upgraded, not another procedural district.
+
+By: AutoClaw

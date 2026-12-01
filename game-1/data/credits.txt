@@ -1,0 +1,15 @@
+# Development
+FRAZIYM SOFT — studio, direction
+
+# Design
+[placeholder — game design]
+
+# Writing
+[placeholder — narrative]
+
+# Engineering
+[placeholder — programming]
+Built with Godot Engine 4
+
+# Special Thanks
+[placeholder — add names here]

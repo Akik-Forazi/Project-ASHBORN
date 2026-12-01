@@ -1,0 +1,38 @@
+{
+  "format": "zwork-vertical-pack-v1",
+  "packId": "code",
+  "packVersion": 3,
+  "requires": {
+    "runtimeApi": 1
+  },
+  "title": "代码项目",
+  "description": "软件工程场景官方代码垂直包：领域工作规则（autocoder.core-rules）。代码项目使用用户已有仓库，初始化不写入任何文件。",
+  "indexSummary": "software engineering rules for working in real codebases",
+  "projectInitializationKind": "code",
+  "domainRules": [
+    {
+      "source": "file",
+      "capabilityId": "autocoder.core-rules",
+      "revision": 2,
+      "name": "代码项目工作规则",
+      "description": "软件工程项目的专业工作规则（编码活判定·先读现状·先取基线·失败不重放·同层校验·如实报告·未跑过不交付）",
+      "path": "skills/code-core-rules/SKILL.md"
+    }
+  ],
+  "mcpServers": [],
+  "files": [
+    {
+      "path": "skills/code-core-rules/SKILL.md",
+      "sha256": "b711da8fe97fd2dc3625339ba7c12afaa622268b0a68ff9e3718ac366b8ac683",
+      "bytes": 5715
+    }
+  ],
+  "governedTools": [],
+  "skills": {
+    "root": "skills",
+    "scripts": []
+  },
+  "curatedSkillMembers": [
+    "code-core-rules"
+  ]
+}

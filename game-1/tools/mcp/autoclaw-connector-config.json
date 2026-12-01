@@ -1,0 +1,16 @@
+{
+  "_notes": [
+    "Ready-to-paste MCP server registration for AutoClaw's Connectors UI (Settings > Connectors / MCP servers).",
+    "Transport is stdio: the client launches this command itself; no ports to open for the MCP layer.",
+    "Prerequisite: a Blender instance must be running with the MCP bridge enabled (see game-1/tools/BLENDER_SETUP.md).",
+    "The bridge binds 127.0.0.1:9876 (localhost only). The add-on sandbox blocks dangerous operators in LLM code.",
+    "If your client supports the MCPB format directly, it can instead load game-1/tools/mcp/downloads/blender-1.0.3.mcpb."
+  ],
+  "mcpServers": {
+    "blender": {
+      "command": "C:\\Users\\user\\akik\\programing\\project-ahborn\\game-1\\tools\\mcp\\server-venv\\Scripts\\python.exe",
+      "args": ["-m", "blmcp"],
+      "transport": "stdio"
+    }
+  }
+}

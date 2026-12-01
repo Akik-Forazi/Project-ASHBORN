@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fly_camera.gd" id="1_fly"]
+
+[node name="FlyCamera" type="Node3D"]
+script = ExtResource("1_fly")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12, 0)
+fov = 72.0
+near = 0.2
+far = 30000.0

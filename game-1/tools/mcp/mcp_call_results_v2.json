@@ -1,0 +1,142 @@
+[
+  {
+    "label": "reset_scene_homefile_empty",
+    "ok": true,
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"status\": \"ok\",\n  \"result\": {},\n  \"stdout\": \"RESET_OK objects= 0\\n\"\n}"
+        }
+      ],
+      "structuredContent": {
+        "status": "ok",
+        "result": {},
+        "stdout": "RESET_OK objects= 0\n"
+      },
+      "isError": false
+    }
+  },
+  {
+    "label": "create_cube_2m_rename",
+    "ok": true,
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"status\": \"ok\",\n  \"result\": {},\n  \"stdout\": \"CUBE_INFO {\\\"name\\\": \\\"AUTOCLAW_MCP_TEST_CUBE\\\", \\\"dimensions\\\": [2.0, 2.0, 2.0]}\\n\"\n}"
+        }
+      ],
+      "structuredContent": {
+        "status": "ok",
+        "result": {},
+        "stdout": "CUBE_INFO {\"name\": \"AUTOCLAW_MCP_TEST_CUBE\", \"dimensions\": [2.0, 2.0, 2.0]}\n"
+      },
+      "isError": false
+    }
+  },
+  {
+    "label": "mcp_scene_query",
+    "ok": true,
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"status\": \"ok\",\n    \"scene_name\": \"Scene\",\n    \"active_workspace\": \"Layout\",\n    \"active_object\": \"AUTOCLAW_MCP_TEST_CUBE\",\n    \"object_mode\": \"OBJECT\",\n    \"camera_object\": null,\n    \"collections\": [\n      {\n        \"name\": \"Scene Collection\",\n        \"exclude\": false,\n        \"hide_viewport\": false,\n        \"objects\": [\n          {\n            \"name\": \"AUTOCLAW_MCP_TEST_CUBE\",\n            \"type\": \"MESH\",\n            \"parent\": null,\n            \"data_name\": \"Cube\",\n            \"selected\": true,\n            \"visible\": true,\n            \"hide_viewport\": false\n          }\n        ],\n        \"children\": []\n      }\n    ]\n  }\n}"
+        }
+      ],
+      "structuredContent": {
+        "status": "ok",
+        "result": {
+          "status": "ok",
+          "scene_name": "Scene",
+          "active_workspace": "Layout",
+          "active_object": "AUTOCLAW_MCP_TEST_CUBE",
+          "object_mode": "OBJECT",
+          "camera_object": null,
+          "collections": [
+            {
+              "name": "Scene Collection",
+              "exclude": false,
+              "hide_viewport": false,
+              "objects": [
+                {
+                  "name": "AUTOCLAW_MCP_TEST_CUBE",
+                  "type": "MESH",
+                  "parent": null,
+                  "data_name": "Cube",
+                  "selected": true,
+                  "visible": true,
+                  "hide_viewport": false
+                }
+              ],
+              "children": []
+            }
+          ]
+        }
+      },
+      "isError": false
+    }
+  },
+  {
+    "label": "save_blend_to_temp",
+    "ok": true,
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"status\": \"ok\",\n  \"result\": {},\n  \"stdout\": \"SAVED C:\\\\Users\\\\user\\\\akik\\\\programing\\\\project-ahborn\\\\game-1\\\\tests\\\\out\\\\mcp_test\\\\mcp_test_scene.blend\\n\"\n}"
+        }
+      ],
+      "structuredContent": {
+        "status": "ok",
+        "result": {},
+        "stdout": "SAVED C:\\Users\\user\\akik\\programing\\project-ahborn\\game-1\\tests\\out\\mcp_test\\mcp_test_scene.blend\n"
+      },
+      "isError": false
+    }
+  },
+  {
+    "label": "mcp_scene_query_after_save",
+    "ok": true,
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"status\": \"ok\",\n  \"result\": {\n    \"status\": \"ok\",\n    \"scene_name\": \"Scene\",\n    \"active_workspace\": \"Layout\",\n    \"active_object\": \"AUTOCLAW_MCP_TEST_CUBE\",\n    \"object_mode\": \"OBJECT\",\n    \"camera_object\": null,\n    \"collections\": [\n      {\n        \"name\": \"Scene Collection\",\n        \"exclude\": false,\n        \"hide_viewport\": false,\n        \"objects\": [\n          {\n            \"name\": \"AUTOCLAW_MCP_TEST_CUBE\",\n            \"type\": \"MESH\",\n            \"parent\": null,\n            \"data_name\": \"Cube\",\n            \"selected\": true,\n            \"visible\": true,\n            \"hide_viewport\": false\n          }\n        ],\n        \"children\": []\n      }\n    ]\n  }\n}"
+        }
+      ],
+      "structuredContent": {
+        "status": "ok",
+        "result": {
+          "status": "ok",
+          "scene_name": "Scene",
+          "active_workspace": "Layout",
+          "active_object": "AUTOCLAW_MCP_TEST_CUBE",
+          "object_mode": "OBJECT",
+          "camera_object": null,
+          "collections": [
+            {
+              "name": "Scene Collection",
+              "exclude": false,
+              "hide_viewport": false,
+              "objects": [
+                {
+                  "name": "AUTOCLAW_MCP_TEST_CUBE",
+                  "type": "MESH",
+                  "parent": null,
+                  "data_name": "Cube",
+                  "selected": true,
+                  "visible": true,
+                  "hide_viewport": false
+                }
+              ],
+              "children": []
+            }
+          ]
+        }
+      },
+      "isError": false
+    }
+  }
+]

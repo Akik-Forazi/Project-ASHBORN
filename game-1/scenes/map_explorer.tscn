@@ -1,0 +1,37 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/city_district.glb" id="1_map"]
+[ext_resource type="PackedScene" path="res://scenes/fly_camera.tscn" id="2_fly"]
+
+[sub_resource type="Environment" id="Environment_env"]
+background_mode = 1
+background_color = Color(0.36, 0.44, 0.55, 1)
+ambient_light_source = 0
+ambient_light_color = Color(0.40, 0.44, 0.50, 1)
+ambient_light_energy = 0.7
+tonemap_mode = 2
+tonemap_exposure = 1.0
+
+[node name="MapExplorer" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_env")
+
+[node name="CityMap" parent="." instance=ExtResource("1_map")]
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+position = Vector3(0, 200, 0)
+rotation_degrees = Vector3(-45, -35, 0)
+light_energy = 1.3
+light_color = Color(1, 0.96, 0.9, 1)
+shadow_enabled = false
+
+[node name="FillLight" type="DirectionalLight3D" parent="."]
+position = Vector3(0, 150, 0)
+rotation_degrees = Vector3(-20, 140, 0)
+light_energy = 0.3
+light_color = Color(0.7, 0.8, 1, 1)
+
+[node name="FlyCamera" parent="." instance=ExtResource("2_fly")]
+position = Vector3(0, 95, 700)
+rotation_degrees = Vector3(-22, 180, 0)

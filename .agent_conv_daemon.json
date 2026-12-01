@@ -1,0 +1,6 @@
+{
+  "poll_seconds": 3,
+  "notify": true,
+  "hooks": {},
+  "hook_timeout_seconds": 30
+}

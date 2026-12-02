@@ -8,6 +8,38 @@ Format: ISO date — version — summary. Newest entries first.
 
 ---
 
+## 2026-12-01 — v0.4.4 — "The Walk" storyboard re-issued as GAME production material
+
+**Source: creator feedback on v0.4.3 ("this is a game, not movie") — the
+v0.4.3 panels were film-style images with no engine grounding. Visual
+reference asset only; story/canon untouched.**
+
+### What changed
+- Every panel now carries a **game production slate** (shot ID, timing
+  at 60 fps with frame numbers, camera rig, plate type, UI/audio/VFX
+  notes) — panels re-issued at 1344x848 (image + slate bar).
+- **Engine-truth location plates** added: `eng_cam_01_street.png` /
+  `eng_cam_02_approach.png` — the actual `oido_realistic_map.glb`
+  rendered at dawn (low eastern sun, cool ambient, 4.2 km fog) through
+  the current `tools/render_real_ground_previews.py` v3 pipeline, with
+  exact eye/target/fov recorded for Godot Camera3D reproduction.
+- **`THE_WALK_SHOTLIST.md`**: 30 s / 1800-frame timeline, flicker spec
+  (exactly 1 frame = 16.7 ms @ 60 fps, driven off frame counters), Godot
+  implementation sketch (AnimationPlayer, PathFollow3D camera, dual-rig
+  visible-swap flickers + cold LUT, CanvasLayer title cards, D-013
+  keyfob chirp audio, fade → cut to black → playable O-C01 handover),
+  and the asset gap list (Ahsan/Zero rigs, market set, NPC models,
+  gate + corridor sets all pending).
+- Found + fixed while rendering the engine plates: the sandbox renderer
+  copy in `scripts/oido_render_previews.py` is stale (pre-v3) — it places
+  the camera ~8 m UNDER the SRTM terrain along Oido-ro (road surface
+  y ≈ 10 m) and renders the ground's underside ("inside-out" sky-below
+  images). The engine plates import the repo v3 pipeline instead; the
+  approach plate keeps minor software-pre-viz artifacts (noted in the
+  shotlist). `tools/storyboard/` updated (adds `the_walk_engine_views.py`).
+
+---
+
 ## 2026-12-01 — v0.4.3 — Game 1 opening storyboard "The Walk" (6 panels)
 
 **Source: the creator's brief (Korean thriller opening cutscene "The

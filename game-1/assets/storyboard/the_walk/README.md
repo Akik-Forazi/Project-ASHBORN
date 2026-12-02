@@ -1,53 +1,58 @@
-# "The Walk" — Game 1 opening cinematic storyboard
+# "The Walk" — Game 1 opening cinematic storyboard (game production set)
 
-Six-panel photorealistic storyboard for the Game 1 opening cutscene:
-Ahsan walking through the Oido immigrant market at dawn, shot
-over-the-shoulder third-person (walking away from camera), with two
-one-frame "flickers" and Korean-drama-style side title cards.
+Six-panel storyboard for the Game 1 opening cutscene concept: Ahsan
+walking through the Oido immigrant market at dawn to the yard gate,
+over-the-shoulder third-person, with two ONE-FRAME flickers and
+Korean-drama-style side title cards. **Every panel carries a production
+slate** (shot ID, timing at 60 fps, camera rig, plate type, UI/audio/VFX
+notes); `THE_WALK_SHOTLIST.md` is the working implementation doc.
 
-**Visual reference only — NOT a canon change.** Panel content follows
-the existing opening framework (`games/game-1/SCENE_REGISTER.md` O-C00 /
-O-C01, D-013) and uses working names pending U-035 naming.
+**Visual reference only — NOT a canon change.** Follows the existing
+opening framework (`games/game-1/SCENE_REGISTER.md` O-C00 / O-C01,
+D-013); working names pending U-035, cast pending U-036.
 
-## Panels
+## Panels (1344x848: image + slate)
 
 | # | File | Beat |
 | --- | --- | --- |
-| 01 | `01_the_walk_normal_market.png` | NORMAL — Ahsan (dark green work jacket, backpack) walks into the market; steam from food carts, crates, laundry lines, Bengali/Korean signage, cool blue-grey dawn mist. |
-| 02 | `02_the_walk_flicker1_zero_market.png` | FLICKER 1 (1-frame flash) — same shot; Ahsan briefly replaced by Zero in black tactical gear, boots on wet asphalt, blood stain on the ground. |
-| 03 | `03_the_walk_ajumma_titlecard.png` | NORMAL + title card — "THE AJUMMA — jjajangmyeon cart owner" beside the steaming noodle cart. |
-| 04 | `04_the_walk_flicker2_zero_corridor.png` | FLICKER 2 (1-frame flash) — Zero in a dark corridor, rifle held by its stock, muzzle down, figures on the floor. |
-| 05 | `05_the_walk_mateo_kim_titlecards.png` | NORMAL + title cards — "MATEO — Filipino coworker" and "FOREMAN KIM — yard boss" standing near the containers. |
-| 06 | `06_the_walk_gate_cut_to_black.png` | FINAL — Ahsan reaches the yard gate; Guard Yoon nods; the keyfob chirps once (in his pocket — audio, not visible); fade to black. |
+| 01 | `01_the_walk_normal_market.png` | NORMAL — Ahsan walks into the market; steam carts, crates, laundry lines, bilingual signage, dawn mist. |
+| 02 | `02_the_walk_flicker1_zero_market.png` | FLICKER 1 (1 frame = 16.7 ms @ 60 fps) — Ahsan → Zero in black tactical gear, blood stain on wet asphalt. |
+| 03 | `03_the_walk_ajumma_titlecard.png` | NORMAL + UI — "THE AJUMMA — jjajangmyeon cart owner" side card beside the steaming noodle cart. |
+| 04 | `04_the_walk_flicker2_zero_corridor.png` | FLICKER 2 (1 frame) — corridor + Zero, rifle held by its stock, muzzle down, figures on the floor. |
+| 05 | `05_the_walk_mateo_kim_titlecards.png` | NORMAL + UI ×2 — "MATEO — Filipino coworker" / "FOREMAN KIM — yard boss" near the containers. |
+| 06 | `06_the_walk_gate_cut_to_black.png` | FINAL — gate; Guard Yoon nods; keyfob chirps once IN POCKET (D-013 audio plant); fade → cut to black. |
+
+## Engine-truth location plates (the actual game map)
+
+`eng_cam_01_street.png` / `eng_cam_02_approach.png` — `oido_realistic_map.glb`
+rendered at dawn (low eastern sun, cool ambient, 4.2 km fog) via the
+current `tools/render_real_ground_previews.py` v3 pipeline. Exact
+eye/target/fov for a Godot Camera3D are in `THE_WALK_SHOTLIST.md`
+(Oido-ro road surface there sits at y ≈ 10 m — never hardcode eye
+height; the pre-v3 renderer put the camera 8 m under the SRTM terrain
+and rendered the ground's underside).
 
 ## Design rules
 
-- The flickers read as **brief editorial flashes, not supernatural**:
-  the flash panels carry a cold, desaturated, slightly lifted grade.
-  Ahsan never reacts to them.
-- **No dialogue is visible** anywhere; the only on-screen text is the
-  title cards.
-- Title cards are PIL-rendered (tracked caps name, thin rule, role line
-  over a soft scrim) — spelling is exact by construction; the AI only
-  paints the plate, never text.
+- Flickers are **editorial flashes, not supernatural**: cold desaturated
+  grade, exactly 1 frame, no camera cut, Ahsan never reacts.
+- **No dialogue visible**; the only on-screen text is the title cards.
+- Title cards are PIL-rendered (exact spelling; the AI never paints
+  text); slate bars likewise.
 - The keyfob stays **in the pocket** — its two-note chirp is the D-013
-  approved passive audio plant, so the final panel does not show it.
+  approved passive audio plant.
 
 ## Pipeline (how to regenerate)
 
-`raw/` holds the AI base plates (z-ai image, 1344x768). Scripts are
-copied to `tools/storyboard/` in this repo (originals in the workspace
+Scripts copied to `tools/storyboard/` (originals in the workspace
 scripts sandbox):
 
-1. `the_walk_gen.sh` — generates the 6 bases (sequential, with retries;
-   content-filter-safe wording on panel 04).
-2. `the_walk_p4_edit.mjs` — SDK image-edit pass that adds the rifle to
-   the panel 04 base (two base generations omitted it; the z-ai CLI's
-   image-edit drops local files, so the SDK is called directly via
-   base64 data URL).
-3. `the_walk_post.py` — unified film grain, flicker grade (02/04),
-   PIL title cards (03/05), fade-to-black (06); writes the final panels.
+1. `the_walk_gen.sh` — AI base plates (z-ai image, sequential + retries).
+2. `the_walk_p4_edit.mjs` — SDK image-edit pass (panel 04 rifle).
+3. `the_walk_engine_views.py` — engine-truth dawn plates from the GLB
+   (repo v3 renderer, elevation-aware cameras).
+4. `the_walk_post.py` — grade, title cards, slates, fade-to-black.
 
-Every panel was vision-verified (subject, camera angle, composition,
-defects) and the title-card text was read back letter-for-letter by the
-vision model before delivery.
+Every panel and plate was vision-verified (orientation, subject,
+composition, defects); title-card and slate text read back by the vision
+model. AI concept plates live in `raw/`.
